@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DATA="${DATA:-$HOME/nyu_data}"; OUT="${OUT:-$HOME/runs}"; PY="${PY:-python3}"
-JOBS="${JOBS:-C0_s20261123 C0_s20261124 C0_s20261125}"
+JOBS="${JOBS:-C0_s20261124 C0_s20261125 C0_s20261123}"
 if [ -z "${SKIP_SETUP:-}" ]; then
   if [ ! -d .venv ]; then $PY -m venv .venv; fi
   . .venv/bin/activate

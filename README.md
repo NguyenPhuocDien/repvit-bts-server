@@ -67,7 +67,7 @@ DATA=~/nyu_data OUT=~/runs nohup bash scripts/run_seeds.sh > run_seeds.log 2>&1 
 tail -f run_seeds.log
 ```
 
-Mặc định chạy `C0_s20261123 C0_s20261124 C0_s20261125` lần lượt, mỗi job có smoke test (~3 phút) trước.
+Mặc định chạy `C0_s20261124 C0_s20261125 C0_s20261123` lần lượt, mỗi job có smoke test (~3 phút) trước.
 Một job riêng: `python src/run_local.py --job C0_s20261124 --data ~/nyu_data --out ~/runs [--smoke]`.
 
 **Resume:** chạy lại đúng lệnh cũ; runner nạp `<OUT>/<run_id>/<run_id>/model-latest` (ghi mỗi 1000 step, đổi bằng `--resume-freq N`),
@@ -110,7 +110,7 @@ JOBS="MBV3_s20261121 MBV3_s20261122" DATA=~/nyu_data OUT=~/runs bash scripts/run
 ```
 
 Các job này chỉ có FINAL dev eval (`FINAL_DEV_EVAL.json`), không có bước đánh giá test chính thức trong repo.
-Colab: `notebooks/colab_train.ipynb` (đặt `JOBS`, secrets `GH_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`; output lưu Google Drive, Run all lại = resume).
+Colab: `notebooks/colab_train.ipynb` (mặc định chạy đối chứng MobileNetV3 d15; đổi `JOBS`, secrets `GH_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`; output lưu Google Drive, Run all lại = resume).
 
 ## Sai khác so với công thức 2×T4
 
