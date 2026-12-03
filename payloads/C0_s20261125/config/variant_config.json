@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "card": "research_plans/repvit_first_20261114/27_COMBINED_50EP_BS16_CARD_20261119.md",
+  "experiment_id": "RVREF-C27-NYU-C0-S20261125",
+  "run_id": "RVREF_C27_C0_S20261125_20261119",
+  "job": "C0_s20261125",
+  "arm": "C0",
+  "loss_mode": "C0",
+  "lambda_grad": 0.0,
+  "lambda_vnl": 0.0,
+  "vnl_triplets": 20000,
+  "seed": 20261125,
+  "lambda_source": "research_plans/repvit_first_20261114/LAMBDA_CALIBRATION_RESULT.md",
+  "init": "ImageNet timm/repvit_m1_5.dist_450e_in1k (no checkpoint), as RV-REF",
+  "model_source": {
+    "path": "research_code/repvit_first/model/bts_f1.py",
+    "sha256": "5bdcd585e91e2a535852d5fca19f0c73144e99f3ce73ef3527f4cef65140d6ec",
+    "derived_from_bts_sha256": "b6f0c3dd2b6fd3c7e733863871e8a6dd2a2f0434e84ac62d56e16b377fbdbb96",
+    "shipped_as": "code/bts.py",
+    "owner_decision": "research_plans/repvit_first_20261114/OWNER_DECISION_F1_LPG_POLE_GUARD_20261114.md"
+  },
+  "trainer_source": {
+    "rvref_bts_main_sha256": "6f8b60eb1a45497c8f20280d29c4b3269ee512bba248bba6e4f8cfe66f221d5d",
+    "rvref_bts_dataloader_sha256": "eaf8d1538dc155d648b0365b14571e1e00dbea718cabe8202888bb0445e40f45",
+    "diff": "research_code/rvref_lanes/full50/bts_main_rvref.diff (4 [RVREF-RF] lines)"
+  },
+  "deviations": [
+    "C27-DEV-01 F1 LPG pole guard (bts_f1.py 5bdcd585 / CBX model) in all arms",
+    "C27-DEV-02 batch 16 + Adam eps 1e-6 (BTS paper protocol) vs RV-REF batch 4 / eps 1e-3; C0 control in the same protocol",
+    "C27-DEV-03 CBX arms use gradient accumulation 2 (BN sees 4 samples), as the card-16/18 CBX screens",
+    "C27-DEV-04 dev eval is on the factorial dev list, which is INSIDE the full train list (in-train diagnostic only); primary endpoint is the official test at FINAL",
+    "C27-DEV-05 EMA 0.9998 in all arms; LDS weights (CBXVL) were estimated on the factorial train list (20,411), a subset of the training list"
+  ],
+  "trainer": {
+    "encoder": "repvit_m1_5_bts",
+    "global_batch": 16,
+    "per_rank_batch": 8,
+    "gpus": 2,
+    "num_epochs": 50,
+    "expected_steps_per_epoch": 1515,
+    "learning_rate": 0.0001,
+    "end_learning_rate": -1,
+    "weight_decay": 0.01,
+    "adam_eps": 1e-06,
+    "variance_focus": 0.85,
+    "num_threads": 4,
+    "input_height": 416,
+    "input_width": 544,
+    "max_depth": 10,
+    "degree": 2.5,
+    "min_depth_eval": 0.001,
+    "max_depth_eval": 10,
+    "flags": [
+      "multiprocessing_distributed",
+      "do_random_rotate",
+      "eigen_crop"
+    ]
+  },
+  "session": {
+    "endpoint_updates": 75750,
+    "log_freq": 100,
+    "resume_freq": 1000,
+    "max_sessions": 6,
+    "wrapper_cap_seconds": 39600,
+    "trainer_wallclock_max_seconds": 36600,
+    "endpoint_eval_reserve_seconds": 1800,
+    "endpoint_eval_min_seconds": 900,
+    "finalize_reserve_seconds": 900,
+    "min_trainer_seconds": 1800
+  },
+  "primary_endpoint": "NYU official test (654, Eigen crop) at FINAL step 75750, with and without flip-TTA (labelled), evaluated once after training",
+  "secondary_endpoint": "boundary F1 + shadow robustness offline after harvest",
+  "lists": {
+    "train": {
+      "path": "lists/nyudepthv2_train_files_with_gt.txt",
+      "sha256": "d76e78a73e83a700d914c9353861666f4aee2603cf4683524cb5d549722a37e2",
+      "rows": 24231
+    },
+    "dev": {
+      "path": "lists/nyu_repvit_opt_dev_files.txt",
+      "sha256": "f77de6f57758674ffaa89f25cf7d37561f399eeaa0d4142fd7dbcc2c6be18837",
+      "rows": 3820
+    },
+    "dev_relation": "subset_of_train"
+  },
+  "data": {
+    "ref": "npdnguyen/bts-nyuv2-full-training",
+    "train_subdir": "sync/sync",
+    "official_test_used": false
+  },
+  "ema_decay": 0.9998
+}

@@ -1,0 +1,17 @@
+# weights are downloaded by tools/fetch_weights.py (SHA-pinned), never committed
+*.safetensors
+*.part
+# checkpoints, data, runs
+model-*
+runs/
+nyu_data/
+nyu_test/
+*.mat
+!eval/nyu_official/splits.mat
+results/SEED_AGGREGATE.json
+# environment / secrets
+.venv/
+__pycache__/
+*.pyc
+kaggle.json
+.env

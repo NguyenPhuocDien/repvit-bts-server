@@ -1,0 +1,22 @@
+{
+  "kernel_s1/kernel-metadata.json": "71b7f2cb704309c967077c5c9618e3815c3e4630ea1a281b0466ee6de3f3f11d",
+  "kernel_s1/run_session.py": "e46be6e9057fb64590dc562cc01d57fd5d35273c6b245382a06dc86709e417a6",
+  "payload/AUTHORIZATION.json": "2f0add2712c9b4970fc67a5625e51489b8152263d93edb5bb7cbfab71120a90b",
+  "payload/code/aug_geometry.py": "946d31cd5277cced62f02d155a21704a22188ba761094bb2de62c9ac04c6dd56",
+  "payload/code/bts.py": "44be3c7c1e1b705c35a45724ffde777321cb151d4c996984a6ca1b73ee2580c9",
+  "payload/code/bts_dataloader_rf.py": "45a2dfc162f5d91572fd41d32c623c6ae3499a21bc426624c63e4b173cef356d",
+  "payload/code/bts_main_rvref.py": "4ef49a936d4ffa3b29ab7e30ce2ed6c30e2115ef24ddd04654d4cdc371a45eb9",
+  "payload/code/distributed_sampler_no_evenly_divisible.py": "c82092c4a56c56cc5b56cc52866af8423db75afcdda0ebb991a47e8eaf57d129",
+  "payload/code/losses.py": "c8f85cfaefd40925894e6e722ae01a156079c65a7a845de8cf8022a4ef5de8a5",
+  "payload/code/rvref_dev_eval.py": "b782297cca6debc60f292b15a8aa07350b9f858185d86ff2cfdc39f332480d43",
+  "payload/code/rvref_full50_runner.py": "3f04be997bfd4c4f5afaace47db8df66d7a56dfe77d90f9fb3646ea643ba7eb8",
+  "payload/code/rvref_loss_hooks.py": "d61df3560528529db92fb28923534cb1f7a6b1a9f015c23d6d31284376d4537c",
+  "payload/config/variant_config.json": "7ffc3af1c2f9ccd98e0cbabd74b77c8b047db1a37f4dc17900971a75650ce330",
+  "payload/dataset-metadata.json": "569bd3dcbcfd7f41ecc2d9b96ce2e45538af7328c654641e723844ea0066cdc4",
+  "payload/lists/nyu_repvit_opt_dev_files.txt": "f77de6f57758674ffaa89f25cf7d37561f399eeaa0d4142fd7dbcc2c6be18837",
+  "payload/lists/nyu_repvit_opt_train_files.txt": "a5f8376b08f959da10c2b98b9cb0a9e2afbe900d12314e1de1b9a8547a48bf21",
+  "payload/MANIFEST.json": "6687f0ecc290f4afe42f3850da86227b09de6b7085f33e63586497fafbdb9d15",
+  "payload/weights/hf_hub/models--timm--mobilenetv3_large_100.ra_in1k/refs/main": "a92478957e19f128803e0677ef641332f14caca8c0d1b239b63f4f991dec7d11",
+  "payload/weights/hf_hub/models--timm--mobilenetv3_large_100.ra_in1k/snapshots/96f46a1c52932f27492dff66c72378eb99b443a7/model.safetensors": "f425af34cc1cead2b5d6211f789a1f30b94835dc32f9c0fcc5a916e4fd2dde85",
+  "RELEASE_CARD.json": "7c09aa0d025a2fe6550f6e4b03aea4609f62337e163a5956032509afbdf0a87d"
+}

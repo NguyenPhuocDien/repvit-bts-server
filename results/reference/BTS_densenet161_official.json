@@ -1,0 +1,42 @@
+{
+ "model": "BTS DenseNet-161, official NYU checkpoint bts_nyu_v2_pytorch_densenet161.zip (Lee et al.)",
+ "zip_sha256": "c5cea2aa46c23d40d1fad99ca1ac6ee624953270832eec9a25d3db199d0d571c",
+ "model_file_sha256": "20945580a96bf85df2fa09736d4a19b9054a5348e384ae73f1858bd660de257c",
+ "params": 47000688,
+ "evaluator": "locked formal_eval_c27_31.py protocol (sha 3323be0f), same test list",
+ "list_sha256": "6d3a58d233a56e18431f2c14333b3ad27233bf99bcb96815378dda34ff457939",
+ "env": {
+  "python": "3.12.10",
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "rows": {
+  "plain": {
+   "d1": 0.8854953646659851,
+   "d2": 0.9780117869377136,
+   "d3": 0.9943860769271851,
+   "abs_rel": 0.10953911393880844,
+   "sq_rel": 0.0660858079791069,
+   "rms": 0.3917725682258606,
+   "log_rms": 0.14170067012310028,
+   "silog": 11.53477668762207,
+   "log10": 0.04687047377228737,
+   "n": 654,
+   "seconds": 163.1
+  },
+  "flip_tta": {
+   "d1": 0.8862966299057007,
+   "d2": 0.9782148599624634,
+   "d3": 0.994227409362793,
+   "abs_rel": 0.10939078032970428,
+   "sq_rel": 0.06583026051521301,
+   "rms": 0.39008399844169617,
+   "log_rms": 0.14112985134124756,
+   "silog": 11.47024154663086,
+   "log10": 0.04672709479928017,
+   "n": 654,
+   "seconds": 272.7
+  }
+ }
+}

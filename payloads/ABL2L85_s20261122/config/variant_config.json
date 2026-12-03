@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "card": "research_plans/repvit_first_20261114/19_DISTILL_DAV2L_CARD_20261115.md",
+  "experiment_id": "RVREF-D15-NYU-ABL2L85-S20261122",
+  "run_id": "RVREF_D15_ABL2L85_S20261122_20261117",
+  "job": "ABL2L85_s20261122",
+  "arm": "ABL2L85",
+  "loss_mode": "C0",
+  "lambda_grad": 0.0,
+  "lambda_vnl": 0.0,
+  "vnl_triplets": 20000,
+  "seed": 20261122,
+  "lambda_source": "research_plans/repvit_first_20261114/LAMBDA_CALIBRATION_RESULT.md",
+  "init": "ImageNet timm/repvit_m1_5.dist_450e_in1k (no checkpoint), as RV-REF",
+  "model_source": {
+    "path": "research_code/repvit_first/model/bts_f1_abl_upconv.py",
+    "sha256": "e0ce827500771d993a98617dbf4747653597e668aeb94e6ee7f78d5a677b49c9",
+    "derived_from_bts_sha256": "b6f0c3dd2b6fd3c7e733863871e8a6dd2a2f0434e84ac62d56e16b377fbdbb96",
+    "shipped_as": "code/bts.py",
+    "owner_decision": "research_plans/repvit_first_20261114/OWNER_DECISION_F1_LPG_POLE_GUARD_20261114.md"
+  },
+  "trainer_source": {
+    "rvref_bts_main_sha256": "6f8b60eb1a45497c8f20280d29c4b3269ee512bba248bba6e4f8cfe66f221d5d",
+    "rvref_bts_dataloader_sha256": "eaf8d1538dc155d648b0365b14571e1e00dbea718cabe8202888bb0445e40f45",
+    "diff": "research_code/rvref_lanes/full50/bts_main_rvref.diff (4 [RVREF-RF] lines)"
+  },
+  "deviations": [
+    "D15-DEV-01 F1 LPG pole guard (bts_f1.py 5bdcd585) in both arms",
+    "D15-DEV-02 batch 16 + Adam eps 1e-6 (BTS paper protocol; owner 2026-11-17 batch policy for new lanes) instead of card-19 batch 4",
+    "D15-DEV-03 seeds 20261121/20261122 (card 19 listed 20261021/20261115)",
+    "D15-DEV-04 teacher map rotated with NEAREST (card 19 said bilinear) so 0 = unused stays exact",
+    "D15-DEV-05 screen trains on the factorial scene split (20,411) and evaluates on its held-out dev (3,820)"
+  ],
+  "trainer": {
+    "encoder": "repvit_m1_5_bts",
+    "global_batch": 16,
+    "per_rank_batch": 8,
+    "gpus": 2,
+    "num_epochs": 15,
+    "expected_steps_per_epoch": 1276,
+    "learning_rate": 0.0001,
+    "end_learning_rate": -1,
+    "weight_decay": 0.01,
+    "adam_eps": 1e-06,
+    "variance_focus": 0.85,
+    "num_threads": 4,
+    "input_height": 416,
+    "input_width": 544,
+    "max_depth": 10,
+    "degree": 2.5,
+    "min_depth_eval": 0.001,
+    "max_depth_eval": 10,
+    "flags": [
+      "multiprocessing_distributed",
+      "do_random_rotate",
+      "eigen_crop"
+    ]
+  },
+  "session": {
+    "endpoint_updates": 19140,
+    "log_freq": 100,
+    "resume_freq": 1000,
+    "max_sessions": 5,
+    "wrapper_cap_seconds": 39600,
+    "trainer_wallclock_max_seconds": 36600,
+    "endpoint_eval_reserve_seconds": 1800,
+    "endpoint_eval_min_seconds": 900,
+    "finalize_reserve_seconds": 900,
+    "min_trainer_seconds": 1800
+  },
+  "primary_endpoint": "held-out scene-split dev AbsRel (3,820 rows) at step 19140 (card 19 screen rule: D mean beats C0 by more than the C0 seed spread); official test untouched",
+  "secondary_endpoint": "boundary F1 + shadow robustness offline after harvest",
+  "lists": {
+    "train": {
+      "path": "lists/nyu_repvit_opt_train_files.txt",
+      "sha256": "a5f8376b08f959da10c2b98b9cb0a9e2afbe900d12314e1de1b9a8547a48bf21",
+      "rows": 20411
+    },
+    "dev": {
+      "path": "lists/nyu_repvit_opt_dev_files.txt",
+      "sha256": "f77de6f57758674ffaa89f25cf7d37561f399eeaa0d4142fd7dbcc2c6be18837",
+      "rows": 3820
+    },
+    "dev_relation": "held_out_scene_split (factorial; disjoint from train)"
+  },
+  "data": {
+    "ref": "npdnguyen/bts-nyuv2-full-training",
+    "train_subdir": "sync/sync",
+    "official_test_used": false
+  },
+  "card49": {
+    "card": "research_plans/repvit_first_20261114/49_BTS_PAPER_FAITHFUL_REPLICATION_DRAFT_20261125.md",
+    "experiment": "E2",
+    "paper_row": "Baseline + A + U (lambda 0.85)",
+    "reference_arms": {
+      "Baseline + A + U + L (lambda 0.5)": "VF d15 (card 29)",
+      "full, lambda 0.85": "C0 d15"
+    }
+  }
+}

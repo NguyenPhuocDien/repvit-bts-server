@@ -1,0 +1,10 @@
+{
+  "hf_hub/models--timm--mobilenetv3_large_100.ra_in1k/snapshots/96f46a1c52932f27492dff66c72378eb99b443a7/model.safetensors": {
+    "sha256": "f425af34cc1cead2b5d6211f789a1f30b94835dc32f9c0fcc5a916e4fd2dde85",
+    "bytes": 22058321
+  },
+  "hf_hub/models--timm--repvit_m1_5.dist_450e_in1k/snapshots/0b7e7367d18cc662e09be43e41479067b226cb4b/model.safetensors": {
+    "sha256": "222d8399b87bc23e6b57557284d9660e09ca9ec950b840a3147f865b6175838f",
+    "bytes": 59126912
+  }
+}

@@ -1,0 +1,15 @@
+# Release pins (Kaggle env of the releases): torch 2.11.0+cu130, timm 1.0.30.
+# Install torch first from the matching index, e.g.:
+#   pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu130   (driver >= 580)
+#   (older driver: .../whl/cu128 -> env deviation, logged as WARN)
+timm==1.0.30
+numpy
+pillow
+matplotlib
+tqdm
+tensorboardX
+safetensors
+h5py
+kaggle
+scipy
+opencv-python-headless

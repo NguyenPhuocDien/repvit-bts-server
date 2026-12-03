@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "READY_FOR_GATE3_PREFLIGHT",
+  "job": "C0_s20261125",
+  "arm": "C0",
+  "seed": 20261125,
+  "run_id": "RVREF_C27_C0_S20261125_20261119",
+  "experiment_id": "RVREF-C27-NYU-C0-S20261125",
+  "code_slug": "bts-rvref-c27-c0-s20261125-r2-code",
+  "code_sha256": {
+    "code/bts.py": "5bdcd585e91e2a535852d5fca19f0c73144e99f3ce73ef3527f4cef65140d6ec",
+    "code/bts_main_rvref.py": "109a448e1bef11898a98217d3398b92c7c1e9ab09dfd786f60f5bc6c3481f848",
+    "code/bts_dataloader_rf.py": "45a2dfc162f5d91572fd41d32c623c6ae3499a21bc426624c63e4b173cef356d",
+    "code/rvref_loss_hooks.py": "68317baff068b9e96597fd9c4d978c296927087a803722a5c97a4ac8dc0d7280",
+    "code/losses.py": "c8f85cfaefd40925894e6e722ae01a156079c65a7a845de8cf8022a4ef5de8a5",
+    "code/aug_geometry.py": "946d31cd5277cced62f02d155a21704a22188ba761094bb2de62c9ac04c6dd56",
+    "code/distributed_sampler_no_evenly_divisible.py": "c82092c4a56c56cc5b56cc52866af8423db75afcdda0ebb991a47e8eaf57d129",
+    "code/rvref_dev_eval.py": "b782297cca6debc60f292b15a8aa07350b9f858185d86ff2cfdc39f332480d43",
+    "code/rvref_full50_runner.py": "2de713589173d49c126959396600cb9464bc61d9cbe309631c8ff8502d3e18eb"
+  },
+  "config_sha256": "6ecb1cd14d8c3248c9b6f2715a8d1da544211e5fc4e96b8e220d01137b8be617",
+  "payload_manifest_sha256": "798b1a01cb0205c53ce1c1241c63b7e82b961e2034d97cb43078fe55b86af3e4",
+  "authorization_sha256": "9cdfd8e324470b4864dbd80289ce05539a31947722e48e537cecc36ebb21b76f",
+  "lambdas": {
+    "lambda_grad": 0.0,
+    "lambda_vnl": 0.0
+  },
+  "endpoint_updates": 75750,
+  "session1": {
+    "account": "ntmduyn",
+    "kernel_ref": "ntmduyn/bts-rvref-c27-c0-s20261125-r2-k1",
+    "payload_ref": "ntmduyn/bts-rvref-c27-c0-s20261125-r2-code",
+    "kernel_dir": "kernel_s1",
+    "wallclock_cap_seconds": 39600
+  },
+  "output_prefix": "/kaggle/working/RVREF_C27_C0_S20261125_20261119/",
+  "card": "research_plans/repvit_first_20261114/27_COMBINED_50EP_BS16_CARD_20261119.md",
+  "kaggle_actions": "NONE",
+  "derived_from": "G:\\depth-research\\5_ket_qua\\analysis_outputs\\rvref_distill15_20261117\\releases_card27_v2\\C0_s20261121"
+}

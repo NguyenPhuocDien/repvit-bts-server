@@ -1,0 +1,58 @@
+{
+  "_deviations": [
+    "J-DEV-01 1 GPU: 2 DDP ranks in 2 processes on the same GPU, backend gloo (release: nccl, 2xT4). Per-rank batch 8, global 16, BN over 8/rank, DistributedSampler(seed), per-rank seeds, DDP grad mean, rank-0 buffer broadcast unchanged.",
+    "J-DEV-02 args file: --multiprocessing_distributed removed, --batch_size 16->8 (per rank, the trainer divided it by 2 on Kaggle), --dist_backend gloo added; optional --resume_freq override.",
+    "J-DEV-03 is_primary() patched to rank==0 (original rank % device_count would make both ranks save on 1 GPU).",
+    "J-DEV-04 GPU/env: A4000 or Colab GPU instead of 2xT4; torch/timm pins recommended but not enforced (WARN).",
+    "J-DEV-05 no 12 h Kaggle session cap / handoff datasets: resume from local model-latest of the same run dir."
+  ],
+  "C0_s20261123": {
+    "manifest_sha256": "0a585f5275bb6029aac6f5cb70237b691bbaf383e364ed85a9f736d91c9c2f04",
+    "run_id": "RVREF_C27_C0_S20261123_20261119",
+    "seed": 20261123,
+    "endpoint_updates": 75750,
+    "group": "main: RepViT-BTS full-50 extra seeds (reviewer request 1)"
+  },
+  "C0_s20261124": {
+    "manifest_sha256": "7a38ef4add782018c9f122558bd27e2edc0237ad0886dac48700f8f4237f3136",
+    "run_id": "RVREF_C27_C0_S20261124_20261119",
+    "seed": 20261124,
+    "endpoint_updates": 75750,
+    "group": "main: RepViT-BTS full-50 extra seeds (reviewer request 1)"
+  },
+  "C0_s20261125": {
+    "manifest_sha256": "798b1a01cb0205c53ce1c1241c63b7e82b961e2034d97cb43078fe55b86af3e4",
+    "run_id": "RVREF_C27_C0_S20261125_20261119",
+    "seed": 20261125,
+    "endpoint_updates": 75750,
+    "group": "main: RepViT-BTS full-50 extra seeds (reviewer request 1)"
+  },
+  "MBV3_s20261121": {
+    "manifest_sha256": "6687f0ecc290f4afe42f3850da86227b09de6b7085f33e63586497fafbdb9d15",
+    "run_id": "RVREF_D15_MBV3_S20261121_20261203",
+    "seed": 20261121,
+    "endpoint_updates": 19140,
+    "group": "supplementary: d15 MobileNetV3-Large-BTS control"
+  },
+  "MBV3_s20261122": {
+    "manifest_sha256": "aebd32f46739538f4cf34b6d485b3ef5ce0baddc6ada77380f4974d44d2da9db",
+    "run_id": "RVREF_D15_MBV3_S20261122_20261203",
+    "seed": 20261122,
+    "endpoint_updates": 19140,
+    "group": "supplementary: d15 MobileNetV3-Large-BTS control"
+  },
+  "ABL2L85_s20261121": {
+    "manifest_sha256": "b914f590c032fcd8ae5678414222630fbbf2ca5be7a6d85172a51a05c34a0e5f",
+    "run_id": "RVREF_D15_ABL2L85_S20261121_20261117",
+    "seed": 20261121,
+    "endpoint_updates": 19140,
+    "group": "supplementary: d15 no-LPG ablation (lambda 0.85)"
+  },
+  "ABL2L85_s20261122": {
+    "manifest_sha256": "30fb9fbe50a6166a1781cad88d633d71937e508e2835aa8d079ccba85a4e4583",
+    "run_id": "RVREF_D15_ABL2L85_S20261122_20261117",
+    "seed": 20261122,
+    "endpoint_updates": 19140,
+    "group": "supplementary: d15 no-LPG ablation (lambda 0.85)"
+  }
+}

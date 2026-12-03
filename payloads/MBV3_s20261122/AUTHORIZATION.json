@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "mode": "rvref_full50_confirm",
+  "run_id": "RVREF_D15_MBV3_S20261122_20261203",
+  "experiment_id": "RVREF-D15-NYU-MBV3-S20261122",
+  "job": "MBV3_s20261122",
+  "arm": "MBV3",
+  "seed": 20261122,
+  "code_slug": "bts-rvref-d15-mbv3-s20261122-code",
+  "allowed_accounts": [
+    "nhtnguye",
+    "trnthituyetnhi",
+    "thanhthu2603",
+    "vyxwolf",
+    "tiengd",
+    "carlosedwards",
+    "tuyetlan05",
+    "goatold",
+    "caidu18cm",
+    "thuvia01",
+    "npdnguyen"
+  ],
+  "data_ref": "npdnguyen/bts-nyuv2-full-training",
+  "payload_manifest_sha256": "aebd32f46739538f4cf34b6d485b3ef5ce0baddc6ada77380f4974d44d2da9db",
+  "wallclock_cap_seconds": 39600,
+  "endpoint_updates": 19140,
+  "max_sessions": 5,
+  "full50_training_authorized": true,
+  "official_test_during_training": false,
+  "owner_approval_ref": "REVIEW_RESPONSE_20261203 G_mbv3_control: owner instruction 2026-12-03 (relayed) to run reviewer-requested lightweight-backbone control on free Kaggle quota; npdnguyen per OWNER_APPROVAL_NPDNGUYEN_20261203.md",
+  "owner_approval_sha256": "49c03c4b36685f59bbbda907c962f41e4e1df3f1c4859711c7a590e8b4168cc5",
+  "release_created_utc": "2026-11-17T15:59:58.842972+00:00"
+}

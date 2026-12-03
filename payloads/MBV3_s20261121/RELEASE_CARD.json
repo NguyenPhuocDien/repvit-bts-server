@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "READY_FOR_GATE3_PREFLIGHT",
+  "job": "MBV3_s20261121",
+  "arm": "MBV3",
+  "seed": 20261121,
+  "run_id": "RVREF_D15_MBV3_S20261121_20261203",
+  "experiment_id": "RVREF-D15-NYU-MBV3-S20261121",
+  "code_slug": "bts-rvref-d15-mbv3-s20261121-code",
+  "code_sha256": {
+    "code/aug_geometry.py": "946d31cd5277cced62f02d155a21704a22188ba761094bb2de62c9ac04c6dd56",
+    "code/bts.py": "44be3c7c1e1b705c35a45724ffde777321cb151d4c996984a6ca1b73ee2580c9",
+    "code/bts_dataloader_rf.py": "45a2dfc162f5d91572fd41d32c623c6ae3499a21bc426624c63e4b173cef356d",
+    "code/bts_main_rvref.py": "4ef49a936d4ffa3b29ab7e30ce2ed6c30e2115ef24ddd04654d4cdc371a45eb9",
+    "code/distributed_sampler_no_evenly_divisible.py": "c82092c4a56c56cc5b56cc52866af8423db75afcdda0ebb991a47e8eaf57d129",
+    "code/losses.py": "c8f85cfaefd40925894e6e722ae01a156079c65a7a845de8cf8022a4ef5de8a5",
+    "code/rvref_dev_eval.py": "b782297cca6debc60f292b15a8aa07350b9f858185d86ff2cfdc39f332480d43",
+    "code/rvref_full50_runner.py": "3f04be997bfd4c4f5afaace47db8df66d7a56dfe77d90f9fb3646ea643ba7eb8",
+    "code/rvref_loss_hooks.py": "d61df3560528529db92fb28923534cb1f7a6b1a9f015c23d6d31284376d4537c"
+  },
+  "config_sha256": "7ffc3af1c2f9ccd98e0cbabd74b77c8b047db1a37f4dc17900971a75650ce330",
+  "payload_manifest_sha256": "6687f0ecc290f4afe42f3850da86227b09de6b7085f33e63586497fafbdb9d15",
+  "authorization_sha256": "2f0add2712c9b4970fc67a5625e51489b8152263d93edb5bb7cbfab71120a90b",
+  "lambdas": {
+    "lambda_grad": 0.0,
+    "lambda_vnl": 0.0
+  },
+  "endpoint_updates": 19140,
+  "session1": {
+    "account": "npdnguyen",
+    "kernel_ref": "npdnguyen/bts-rvref-d15-mbv3-s20261121-k1",
+    "payload_ref": "npdnguyen/bts-rvref-d15-mbv3-s20261121-code",
+    "kernel_dir": "kernel_s1",
+    "wallclock_cap_seconds": 39600
+  },
+  "output_prefix": "/kaggle/working/RVREF_D15_MBV3_S20261121_20261203/",
+  "card": "research_plans/repvit_first_20261114/19_DISTILL_DAV2L_CARD_20261115.md",
+  "kaggle_actions": "NONE (local build)",
+  "derived_from": "G:\\depth-research\\5_ket_qua\\analysis_outputs\\rvref_distill15_20261117\\releases\\C0_s20261121"
+}

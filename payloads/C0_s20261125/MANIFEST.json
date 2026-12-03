@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "release": "RV-REF Full50 confirmation C0_s20261125",
+  "built_utc": "2026-12-03T13:01:55.974954+00:00",
+  "provenance": {
+    "lane_code": "G:\\depth-research\\research_code\\rvref_lanes\\distill",
+    "weights": "G:\\depth-research\\analysis_outputs\\repvit_first_gate2_20261114\\releases_v2_approved\\C0\\payload",
+    "train_list": "G:\\BTS_GeoLite\\upstream_bts\\train_test_inputs\\nyudepthv2_train_files_with_gt.txt",
+    "dev_list": "G:\\depth-research\\analysis_outputs\\repvit_wave0_nyu_scene_split_v1",
+    "git": {
+      "branch": "repro/2026-10-08-m2-t6-gate2",
+      "head": "181a429271df5c56268a9fdc9a3b171aa4cf9174",
+      "note": "lane code pinned by file SHA-256 (research_code/ is untracked)"
+    }
+  },
+  "files": {
+    "code/aug_geometry.py": "946d31cd5277cced62f02d155a21704a22188ba761094bb2de62c9ac04c6dd56",
+    "code/bts.py": "5bdcd585e91e2a535852d5fca19f0c73144e99f3ce73ef3527f4cef65140d6ec",
+    "code/bts_dataloader_rf.py": "45a2dfc162f5d91572fd41d32c623c6ae3499a21bc426624c63e4b173cef356d",
+    "code/bts_main_rvref.py": "109a448e1bef11898a98217d3398b92c7c1e9ab09dfd786f60f5bc6c3481f848",
+    "code/distributed_sampler_no_evenly_divisible.py": "c82092c4a56c56cc5b56cc52866af8423db75afcdda0ebb991a47e8eaf57d129",
+    "code/losses.py": "c8f85cfaefd40925894e6e722ae01a156079c65a7a845de8cf8022a4ef5de8a5",
+    "code/rvref_dev_eval.py": "b782297cca6debc60f292b15a8aa07350b9f858185d86ff2cfdc39f332480d43",
+    "code/rvref_full50_runner.py": "2de713589173d49c126959396600cb9464bc61d9cbe309631c8ff8502d3e18eb",
+    "code/rvref_loss_hooks.py": "68317baff068b9e96597fd9c4d978c296927087a803722a5c97a4ac8dc0d7280",
+    "config/variant_config.json": "6ecb1cd14d8c3248c9b6f2715a8d1da544211e5fc4e96b8e220d01137b8be617",
+    "lists/nyu_repvit_opt_dev_files.txt": "f77de6f57758674ffaa89f25cf7d37561f399eeaa0d4142fd7dbcc2c6be18837",
+    "lists/nyudepthv2_train_files_with_gt.txt": "d76e78a73e83a700d914c9353861666f4aee2603cf4683524cb5d549722a37e2",
+    "weights/hf_hub/models--timm--repvit_m1_5.dist_450e_in1k/refs/main": "0bcbf2b7ecd5f5949cec9414e30c69b9d2af1de218f4ff69ddc609c78ce3f935",
+    "weights/hf_hub/models--timm--repvit_m1_5.dist_450e_in1k/snapshots/0b7e7367d18cc662e09be43e41479067b226cb4b/model.safetensors": "222d8399b87bc23e6b57557284d9660e09ca9ec950b840a3147f865b6175838f"
+  },
+  "derived_from": {
+    "release": "G:\\depth-research\\5_ket_qua\\analysis_outputs\\rvref_distill15_20261117\\releases_card27_v2\\C0_s20261121",
+    "manifest_sha256": "b9c14175468edc52e2abcae2a198f1af191e1e82e1ad6159914ad323c26f1c9b",
+    "reason": "extra seed for SSRC reviewer point (1); only seed identity changed"
+  }
+}

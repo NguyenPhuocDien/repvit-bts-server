@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "split": "official",
+ "label": "NYU OFFICIAL TEST (654, Eigen crop, max 10 m) - FINAL only, used once",
+ "arm": "C0",
+ "class": "ImageNet-init RepViT-M1.5 (card 27)",
+ "run_id": "RVREF_C27_C0_S20261121_20261119",
+ "seed": 20261121,
+ "list": "G:/BTS_GeoLite/upstream_bts/train_test_inputs/nyudepthv2_test_files_with_gt.txt",
+ "list_sha256": "6d3a58d233a56e18431f2c14333b3ad27233bf99bcb96815378dda34ff457939",
+ "script_sha256": "3323be0f26aa7fd080b872500afeb2f587a370f3841694bc5907784f516f6e37",
+ "protocol": "formal_eval_20261118 equivalent (uint16 PNG round trip, eigen crop, 1e-3..10, per-image mean)",
+ "started_utc": "2026-11-24T23:06:28Z",
+ "rows": {
+  "ema_tta": {
+   "checkpoint": "model-final-step75750-ema",
+   "checkpoint_sha256": "be05118650e73f98bdea9ff39b20a59e0b88526e387bb5c53347651a067409a5",
+   "global_step": 75750,
+   "ema": true,
+   "flip_tta": true,
+   "eval_samples": 654,
+   "metrics": {
+    "d1": 0.8854619264602661,
+    "d2": 0.9816463589668274,
+    "d3": 0.9961361289024353,
+    "abs_rel": 0.11009223014116287,
+    "sq_rel": 0.06135779619216919,
+    "rms": 0.38505274057388306,
+    "log_rms": 0.13903622329235077,
+    "silog": 11.030241012573242,
+    "log10": 0.04676350951194763
+   }
+  },
+  "ema": {
+   "checkpoint": "model-final-step75750-ema",
+   "checkpoint_sha256": "be05118650e73f98bdea9ff39b20a59e0b88526e387bb5c53347651a067409a5",
+   "global_step": 75750,
+   "ema": true,
+   "flip_tta": false,
+   "eval_samples": 654,
+   "metrics": {
+    "d1": 0.8841673135757446,
+    "d2": 0.9813460111618042,
+    "d3": 0.9960960149765015,
+    "abs_rel": 0.11043909937143326,
+    "sq_rel": 0.06170124560594559,
+    "rms": 0.3872545063495636,
+    "log_rms": 0.13985462486743927,
+    "silog": 11.124974250793457,
+    "log10": 0.046951089054346085
+   }
+  },
+  "final_tta": {
+   "checkpoint": "model-final-step75750",
+   "checkpoint_sha256": "d0d50c60af50a334d128a27a55555cf6b35b48dd16882abb411af122fc2eb67b",
+   "global_step": 75750,
+   "ema": false,
+   "flip_tta": true,
+   "eval_samples": 654,
+   "metrics": {
+    "d1": 0.8850700259208679,
+    "d2": 0.9817243814468384,
+    "d3": 0.9961589574813843,
+    "abs_rel": 0.11071868240833282,
+    "sq_rel": 0.06159102916717529,
+    "rms": 0.3841797113418579,
+    "log_rms": 0.13908115029335022,
+    "silog": 11.05082893371582,
+    "log10": 0.046760667115449905
+   }
+  },
+  "final": {
+   "checkpoint": "model-final-step75750",
+   "checkpoint_sha256": "d0d50c60af50a334d128a27a55555cf6b35b48dd16882abb411af122fc2eb67b",
+   "global_step": 75750,
+   "ema": false,
+   "flip_tta": false,
+   "eval_samples": 654,
+   "metrics": {
+    "d1": 0.8840579986572266,
+    "d2": 0.9814984202384949,
+    "d3": 0.9961385726928711,
+    "abs_rel": 0.1109895184636116,
+    "sq_rel": 0.06182391196489334,
+    "rms": 0.3862687349319458,
+    "log_rms": 0.13981446623802185,
+    "silog": 11.141410827636719,
+    "log10": 0.04692145437002182
+   }
+  }
+ },
+ "finished_utc": "2026-11-24T23:12:55Z"
+}
