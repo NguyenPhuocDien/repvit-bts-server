@@ -191,7 +191,7 @@ def main():
     assert env_rec['cuda'], 'CUDA GPU required'
     info = runner.inspect_lists(cfg, payload, Path(o.data), check_assets=not o.skip_asset_check)
     save(root / 'DATA_INTEGRITY.json', info)
-    env = dict(os.environ, HF_HUB_CACHE=str((Path(o.weights) / 'hf_hub').resolve()), HF_HUB_OFFLINE='1', HF_DATASETS_OFFLINE='1',
+    env = dict(os.environ, PYTORCH_CUDA_ALLOC_CONF=os.environ.get('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True'), HF_HUB_CACHE=str((Path(o.weights) / 'hf_hub').resolve()), HF_HUB_OFFLINE='1', HF_DATASETS_OFFLINE='1',
                TOKENIZERS_PARALLELISM='false', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     run = root / cfg['run_id']
     final_name = 'model-final-step{}'.format(endpoint)
