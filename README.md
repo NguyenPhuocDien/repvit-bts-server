@@ -7,6 +7,8 @@ NYU Depth V2 (654 ảnh) theo đúng giao thức của bài báo, và tổng h�
 (20261121, 20261122, huấn luyện trên Kaggle 2×T4). Repository này cho phép chạy thêm 3 seed full-50 epoch
 (**20261123, 20261124, 20261125**) trên một server Linux 1 GPU (ví dụ RTX A4000) hoặc Colab L4 → tổng 5 seed.
 
+**Chạy trên server:** xem hướng dẫn từng bước ở [docs/HUONG_DAN_SERVER.md](docs/HUONG_DAN_SERVER.md).
+
 ## Cấu trúc
 
 ```
@@ -31,7 +33,7 @@ tests/                     kiểm tra trên CPU
 - **VRAM:** mỗi rank batch 8 ở 416×544 cộng 2 CUDA context trên cùng một GPU. **Chưa đo trên GPU** — chạy smoke test trước
   (`SMOKE_RESULT.json` ghi peak VRAM, steps/s, ETA). Nếu OOM thì **không giảm batch** (đổi giao thức), hãy dùng GPU ≥ 16 GB.
 - Không có thời gian huấn luyện ước tính sẵn: smoke test sẽ đo trên máy của bạn.
-- Dung lượng: dữ liệu NYU train (dataset Kaggle `npdnguyen/bts-nyuv2-full-training`), file `nyu_depth_v2_labeled.mat` (~2.8 GB) cho tập test, checkpoint mỗi run.
+- Dung lượng: dữ liệu NYU train (`sync.zip` 6,35 GB), file `nyu_depth_v2_labeled.mat` (~2.8 GB) cho tập test, checkpoint mỗi run.
 
 ## 1. Clone (repo private, deploy key)
 
@@ -48,7 +50,7 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu130   # driver cũ: .../whl/cu128
 pip install -r requirements.txt
 python tools/fetch_weights.py                    # timm ImageNet weights từ Hugging Face, kiểm SHA-256
-# dữ liệu train: cần ~/.kaggle/kaggle.json của chính bạn (không bao giờ đưa vào repo)
+# dữ liệu train: sync.zip công khai của tác giả BTS (6,35 GB), không cần tài khoản
 bash tools/fetch_nyu.sh ~/nyu_data               # -> ~/nyu_data/sync/sync/...
 bash tools/fetch_nyu_test.sh ~/nyu_test          # -> ~/nyu_test/official_splits/test (654 ảnh, quy trình BTS gốc)
 ```
@@ -110,7 +112,7 @@ JOBS="MBV3_s20261121 MBV3_s20261122" DATA=~/nyu_data OUT=~/runs bash scripts/run
 ```
 
 Các job này chỉ có FINAL dev eval (`FINAL_DEV_EVAL.json`), không có bước đánh giá test chính thức trong repo.
-Colab: `notebooks/colab_train.ipynb` (mặc định chạy đối chứng MobileNetV3 d15; đổi `JOBS`, secrets `GH_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`; output lưu Google Drive, Run all lại = resume).
+Colab: `notebooks/colab_train.ipynb` (mặc định chạy đối chứng MobileNetV3 d15; đổi `JOBS`, secret `GH_TOKEN`; output lưu Google Drive, Run all lại = resume).
 
 ## Sai khác so với công thức 2×T4
 

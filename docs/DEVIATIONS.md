@@ -19,3 +19,4 @@ và kiểm `MANIFEST`/`AUTHORIZATION`/`config` với `RELEASE_CARD.json`. Các s
 `compute_errors`, tiền xử lý, flip-TTA, PNG round trip uint16, cắt Eigen, mean theo ảnh giữ nguyên logic
 (kiểm bằng so sánh AST trong `tests/test_eval_aggregate.py` khi có file gốc). Thay đổi: đường dẫn thành tham số, chỉ giữ arm C0,
 chấp nhận receipt `ACCEPTANCE_*_1GPU.json`, lưu thêm giá trị theo ảnh (`*.perimage.npz`).
+- **J-DEV-06** dữ liệu train lấy từ `sync.zip` công khai của tác giả BTS thay cho dataset Kaggle. Kiểm 2026-12-04: zip chứa đủ 48.462 file mà danh sách train cần; 1.500 file lấy mẫu trùng kích thước và CRC32 với bản dữ liệu cục bộ của nhóm.
