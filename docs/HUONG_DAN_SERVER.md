@@ -8,7 +8,8 @@ Yêu cầu phản biện (1): *"Tăng lên tối thiểu 3–5 seed, báo cáo t
 |---|---|---|
 | 20261121, 20261122 | Kaggle 2×T4 | đã xong, kết quả ở `results/official/` |
 | 20261123 | Kaggle 2×T4 | chạy ở Kaggle |
-| **20261124, 20261125** | **server này** | đủ 50 epoch, 75.750 step mỗi seed |
+| 20261124 | Colab L4 (`notebooks/colab_train.ipynb`) | song song với server |
+| **20261125** | **server này** | đủ 50 epoch, 75.750 step |
 
 > Logic của repo đã kiểm trên CPU. **Chưa chạy thử trên GPU thật hay trên server Linux.**
 > Bước smoke (mục 5) là phép kiểm đầu tiên; nếu có lỗi, gửi lại `~/run_seeds.log`.
@@ -92,14 +93,14 @@ test: 654 rows, 1308 files, 0 missing
 
 Nếu `missing` khác 0: sai đường dẫn hoặc dataset chưa đủ. Chưa chạy tiếp.
 
-## 4. Chạy 2 seed
+## 4. Chạy seed 20261125
 
 Chạy trong `tmux` để đóng SSH không làm dừng:
 
 ```bash
 tmux new -s repvit
 cd ~/repvit-bts-server
-NYU_TRAIN=/duong/dan/nyu_depth_v2/sync OUT=~/runs JOBS="C0_s20261124 C0_s20261125" \
+NYU_TRAIN=/duong/dan/nyu_depth_v2/sync OUT=~/runs JOBS="C0_s20261125" \
   bash scripts/run_seeds.sh 2>&1 | tee -a ~/run_seeds.log
 ```
 
@@ -111,8 +112,9 @@ Script tự làm lần lượt:
 1. Kiểm dataset, tạo liên kết `~/nyu_data/sync/sync` tới dataset của bạn (không chép, không sửa dữ liệu).
 2. Tạo `.venv`, cài PyTorch 2.11.0 và thư viện.
 3. Tải trọng số ImageNet của RepViT-M1.5, kiểm SHA-256.
-4. Smoke ~3 phút cho seed 20261124, rồi train đủ 75.750 step và đánh giá dev.
-5. Làm tương tự cho seed 20261125.
+4. Smoke ~3 phút, rồi train đủ 75.750 step và đánh giá dev.
+
+Nếu không chạy Colab, đặt `JOBS="C0_s20261125 C0_s20261124"` để server chạy lần lượt cả hai.
 
 ## 5. Xem kết quả smoke (làm ngay sau khi bắt đầu)
 
@@ -124,14 +126,14 @@ cat ~/runs/*_SMOKE/SMOKE_RESULT.json
 |---|---|
 | `peak_vram_mib` / `gpu_total_mib` | VRAM đã dùng / tổng |
 | `steps_per_s` | tốc độ train |
-| `eta_hours_full_run` | số giờ dự kiến cho **một** seed (hai seed gấp đôi) |
+| `eta_hours_full_run` | số giờ dự kiến cho một seed |
 
 ## 6. Theo dõi khi đang chạy
 
 ```bash
 tail -n 20 ~/run_seeds.log
 watch -n 10 nvidia-smi
-ls ~/runs/RVREF_C27_C0_S20261124_*/
+ls ~/runs/RVREF_C27_C0_S20261125_*/
 ```
 
 Seed xong khi có `ACCEPTANCE_<job>_1GPU.json` ghi `ACCEPTED_1GPU`.
