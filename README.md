@@ -35,11 +35,10 @@ tests/                     kiểm tra trên CPU
 - Không có thời gian huấn luyện ước tính sẵn: smoke test sẽ đo trên máy của bạn.
 - Dung lượng: dữ liệu NYU train (`sync.zip` 6,35 GB), file `nyu_depth_v2_labeled.mat` (~2.8 GB) cho tập test, checkpoint mỗi run.
 
-## 1. Clone (repo private, deploy key)
+## 1. Clone
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/repvit_bts_deploy -N ""      # thêm file .pub vào GitHub: Settings > Deploy keys (read-only)
-GIT_SSH_COMMAND="ssh -i ~/.ssh/repvit_bts_deploy" git clone git@github.com:NguyenPhuocDien/repvit-bts-server.git
+git clone https://github.com/NguyenPhuocDien/repvit-bts-server.git
 cd repvit-bts-server
 ```
 
@@ -112,7 +111,7 @@ JOBS="MBV3_s20261121 MBV3_s20261122" DATA=~/nyu_data OUT=~/runs bash scripts/run
 ```
 
 Các job này chỉ có FINAL dev eval (`FINAL_DEV_EVAL.json`), không có bước đánh giá test chính thức trong repo.
-Colab: `notebooks/colab_train.ipynb` (mặc định chạy đối chứng MobileNetV3 d15; đổi `JOBS`, secret `GH_TOKEN`; output lưu Google Drive, Run all lại = resume).
+Colab: `notebooks/colab_train.ipynb` (mặc định chạy đối chứng MobileNetV3 d15; đổi `JOBS`, output lưu Google Drive, Run all lại = resume).
 
 ## Sai khác so với công thức 2×T4
 

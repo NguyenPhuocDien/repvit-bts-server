@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--test', type=Path)
     a = ap.parse_args()
     ok = check('train', a.train, ROOT / 'payloads/C0_s20261124/lists/nyudepthv2_train_files_with_gt.txt')
+    ok = check('dev', a.train, ROOT / 'payloads/C0_s20261124/lists/nyu_repvit_opt_dev_files.txt') and ok
     if a.test:
         lst = sorted((ROOT / 'eval/nyu_official').glob('*test_files*.txt'))[0]
         ok = check('test', a.test, lst) and ok
